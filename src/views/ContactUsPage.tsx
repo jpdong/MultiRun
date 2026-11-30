@@ -15,7 +15,22 @@ interface ContactMethod {
 }
 
 const contactMethods: ContactMethod[] = [
-
+  {
+    id: 'email',
+    icon: <FaEnvelope />,
+    title: 'Email Support',
+    value: 'support@multirun.space',
+    link: 'mailto:support@multirun.space',
+    type: 'email'
+  },
+  {
+    id: 'twitter',
+    icon: <FaTwitter />,
+    title: 'Twitter / X',
+    value: '@JumpDong10',
+    link: 'https://x.com/JumpDong10',
+    type: 'twitter'
+  },
   {
     id: 'telegram-channel',
     icon: <FaTelegram />,
@@ -41,28 +56,12 @@ const contactMethods: ContactMethod[] = [
     type: 'discord'
   },
   {
-    id: 'twitter',
-    icon: <FaTwitter />,
-    title: 'Twitter / X',
-    value: '@JP_DONG',
-    link: 'https://x.com/JP_DONG',
-    type: 'twitter'
-  },
-  {
     id: 'producthunt',
     icon: <FaProductHunt />,
     title: 'Product Hunt',
     value: '@jumpdong',
     link: 'https://www.producthunt.com/@jumpdong',
     type: 'producthunt'
-  },
-  {
-    id: 'email',
-    icon: <FaEnvelope />,
-    title: 'Email Support',
-    value: 'support@multirun.space',
-    link: 'mailto:support@multirun.space',
-    type: 'email'
   }
 ];
 
@@ -104,9 +103,9 @@ const ContactUsPage: React.FC = () => {
               <a
                 key={method.id}
                 href={method.link}
-                className={`${styles.contactCard} ${styles[method.type]}`} data-motion
+                className={`${styles.contactCard} ${method.type === 'email' ? styles.primaryCard : styles.socialCard} ${styles[method.type]}`} data-motion
                 target={method.type === 'email' ? '_self' : '_blank'}
-                rel={method.type === 'email' ? '' : 'noopener noreferrer'}
+                rel={method.type === 'email' ? undefined : 'noopener noreferrer'}
                 aria-label={`Contact us via ${method.title}`}
               >
                 <div className={styles.contactIcon}>
