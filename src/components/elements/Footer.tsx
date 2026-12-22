@@ -7,6 +7,7 @@ import {
   type HomeLocale,
 } from '../../i18n/home/config';
 import { homeCopy, type HomeCopy } from '../../i18n/home/en';
+import { FeaturedListingBadges } from './FeaturedListingBadges';
 
 type FooterProps = {
   locale?: HomeLocale;
@@ -25,6 +26,7 @@ const Footer: React.FC<FooterProps> = ({
           <div className="col col-4">
             <h3>{copy.brand}</h3>
             <p>{copy.description}</p>
+            <FeaturedListingBadges />
           </div>
           <div className="col col-4">
             <h3>{copy.productsHeading}</h3>
