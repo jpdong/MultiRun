@@ -2,7 +2,6 @@ import React from 'react';
 
 import Footer from '../components/elements/Footer';
 import NavBar from '../components/elements/NavBar';
-import HomeBadges from '../components/home/HomeBadges';
 import HomeBlog from '../components/home/HomeBlog';
 import HomeDocumentLang from '../components/home/HomeDocumentLang';
 import HomeDownload from '../components/home/HomeDownload';
@@ -62,7 +61,6 @@ export default function MultipleAccountsPage({
           copy={copy.download}
           downloadUrl={GOOGLE_PLAY_DOWNLOAD_URL}
         />
-        <HomeBadges />
       </main>
       <Footer locale={locale} copy={copy.footer} />
     </div>

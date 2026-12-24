@@ -65,6 +65,33 @@ const DEFAULT_BADGES: OfficialBadgeItem[] = [
     width: 148,
     height: 40,
   },
+  {
+    id: "scoutforge",
+    href: "https://scoutforge.net/apps/multi-run---clone-apps--multiple-accounts?ref=badge",
+    src: "https://scoutforge.net/badge/multi-run---clone-apps--multiple-accounts/image?theme=light&ref=notification",
+    alt: "Multi Run - Clone Apps & Multiple Accounts on Scout Forge",
+    title: "Trusted by Scout Forge",
+    width: 148,
+    height: 40,
+  },
+  {
+    id: "fazier",
+    href: "https://fazier.com/launches/multirun.space",
+    src: "https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=neutral",
+    alt: "Fazier badge",
+    title: "Fazier",
+    width: 148,
+    height: 40,
+  },
+  {
+    id: "startup-fame",
+    href: "https://startupfa.me/s/multi-run?utm_source=multirun.space",
+    src: "https://startupfa.me/badges/featured-badge.webp",
+    alt: "Multi Run - Featured on Startup Fame",
+    title: "Featured on Startup Fame",
+    width: 148,
+    height: 40,
+  },
 ];
 
 export function FeaturedListingBadges({
