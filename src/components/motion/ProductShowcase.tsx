@@ -1,7 +1,6 @@
 'use client';
 
-import { gsap } from 'gsap';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 
 import { featureImages } from '../../data/home-content';
 import { homeCopy, type HomeCopy } from '../../i18n/home/en';
@@ -18,63 +17,14 @@ export default function ProductShowcase({
   showcaseCopy = homeCopy.hero.showcase,
 }: ProductShowcaseProps) {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [interacting, setInteracting] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
 
   const showcaseFeatures = featuresCopy.slice(0, 3).map((item, index) => ({
     ...item,
     img: featureImages[index],
   }));
 
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (paused || interacting || reduced.matches) return;
-    const timer = window.setInterval(
-      () => setActive((value) => (value + 1) % 3),
-      4800
-    );
-    const onChange = () => {
-      if (reduced.matches) window.clearInterval(timer);
-    };
-    reduced.addEventListener('change', onChange);
-    return () => {
-      window.clearInterval(timer);
-      reduced.removeEventListener('change', onChange);
-    };
-  }, [paused, interacting]);
-
-  useEffect(() => {
-    const media = gsap.matchMedia();
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      const ctx = gsap.context(() => {
-        gsap.from('.account-layer', {
-          y: 40,
-          rotate: 0,
-          opacity: 0,
-          duration: 1,
-          stagger: 0.12,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        });
-      }, root);
-      return () => ctx.revert();
-    });
-    return () => media.revert();
-  }, []);
-
   return (
-    <div
-      className="product-showcase"
-      ref={root}
-      onMouseEnter={() => setInteracting(true)}
-      onMouseLeave={() => setInteracting(false)}
-      onFocusCapture={() => setInteracting(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget))
-          setInteracting(false);
-      }}
-    >
+    <div className="product-showcase">
       <div className="account-deck" aria-label={showcaseCopy.deckAriaLabel}>
         {showcaseFeatures.map((feature, index) => {
           const position = (index - active + 3) % 3;
@@ -108,24 +58,11 @@ export default function ProductShowcase({
             type="button"
             aria-label={`${showcaseCopy.showFeaturePrefix} ${feature.title}`}
             aria-pressed={active === index}
-            onClick={() => {
-              setActive(index);
-              setPaused(true);
-            }}
+            onClick={() => setActive(index)}
           >
             <span />
           </button>
         ))}
-        <button
-          className="deck-pause"
-          type="button"
-          aria-label={
-            paused ? showcaseCopy.playAnimation : showcaseCopy.pauseAnimation
-          }
-          onClick={() => setPaused(!paused)}
-        >
-          {paused ? '▷' : 'Ⅱ'}
-        </button>
       </div>
     </div>
   );

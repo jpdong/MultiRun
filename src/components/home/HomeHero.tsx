@@ -1,7 +1,6 @@
 import type { HomeCopy } from '../../i18n/home/en';
 import HomeTitle from '../motion/HomeMotion';
 import ProductShowcase from '../motion/ProductShowcase';
-import Reveal from '../motion/Reveal';
 
 type HomeHeroProps = {
   copy: HomeCopy['hero'];
@@ -20,14 +19,10 @@ export default function HomeHero({
     <section className="home-hero home-container">
       <div className="hero-copy">
         <HomeTitle text={copy.title} locale={locale} />
-        <Reveal>
-          <p>{copy.description}</p>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <a className="home-button" href={downloadUrl}>
-            {copy.cta} <span aria-hidden="true">↗</span>
-          </a>
-        </Reveal>
+        <p>{copy.description}</p>
+        <a className="home-button" href={downloadUrl}>
+          {copy.cta} <span aria-hidden="true">↗</span>
+        </a>
       </div>
       <ProductShowcase
         featuresCopy={featuresCopy}

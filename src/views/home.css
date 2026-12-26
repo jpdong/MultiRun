@@ -67,8 +67,12 @@
   scroll-margin-top: 100px;
 }
 .home-page .header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background: var(--home-bg);
   box-shadow: none; /* taste-skill-ignore: removes the inherited legacy shadow */
+  border-bottom: 1px solid rgba(18, 37, 46, 0.08);
   padding: 23px 0;
 }
 .home-page .header-content {
@@ -1027,9 +1031,6 @@
 }
 .home-page .header .btn {
   white-space: nowrap;
-}
-.home-page .header {
-  position: relative;
 }
 .home-page .mobile-nav {
   visibility: hidden;
